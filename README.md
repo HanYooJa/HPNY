@@ -1,3 +1,13 @@
+# Comma
+
+> **📌 서비스 운영 안내**
+>
+> Comma는 2024년 4인 팀이 졸업작품으로 개발한 숙소 예약 서비스입니다. 현재 [포트폴리오 데모](https://hpny-comma.vercel.app)에서는 가상 데이터로 숙소 검색과 상세 조회를 체험할 수 있습니다.
+>
+> 소셜 로그인 등 외부 서비스와 연동된 일부 기능은 이용이 제한될 수 있습니다. 결제는 PayPal 테스트 환경에서만 진행되며 실제로 청구되지 않습니다.
+
+---
+
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
 ## Getting Started
