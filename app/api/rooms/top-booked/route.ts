@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server"
 import prisma from "@/db"
 
+export const dynamic = "force-dynamic"
+
 // 예약 많은 순으로 숙소 가져오기
 export async function GET() {
   try {

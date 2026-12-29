@@ -31,7 +31,7 @@ export async function GET(req: Request) {
     const room = await prisma.room.findFirst({
       where: { id: parseInt(id) },
       include: {
-        likes: { where: session ? { userId: session?.user?.id } : {} },
+        likes: { where: { userId: session?.user?.id || "" } },
         comments: true,
       },
     })
@@ -51,13 +51,13 @@ export async function GET(req: Request) {
         userId: session?.user.id,
         title: q ? { contains: q } : {},
       },
-      orderBy: orderByOptions[sortBy],
+      orderBy: [orderByOptions[sortBy] || orderByOptions.bookings, { id: "asc" }],
       take: parseInt(limit),
       skip: skipPage * parseInt(limit),
       include: {
         comments: true,
-        likes: true,
-        bookings: true,
+        likes: { select: { id: true } },
+        bookings: { select: { id: true } },
       },
     })
 
@@ -78,20 +78,21 @@ export async function GET(req: Request) {
       { status: 200 },
     )
   } else if (page) {
-    const count = await prisma.room.count()
+    const where: Prisma.RoomWhereInput = {
+      address: location ? { contains: location } : undefined,
+      category: category || undefined,
+    }
+    const count = await prisma.room.count({ where })
     const skipPage = parseInt(page) - 1
     const rooms = await prisma.room.findMany({
-      where: {
-        address: location ? { contains: location } : {},
-        category: category ? category : {},
-      },
-      orderBy: orderByOptions[sortBy],
+      where,
+      orderBy: [orderByOptions[sortBy] || orderByOptions.bookings, { id: "asc" }],
       take: parseInt(limit),
       skip: skipPage * parseInt(limit),
       include: {
         comments: true,
-        likes: true,
-        bookings: true,
+        likes: { select: { id: true } },
+        bookings: { select: { id: true } },
       },
     })
 
@@ -113,11 +114,11 @@ export async function GET(req: Request) {
     )
   } else {
     const data = await prisma.room.findMany({
-      orderBy: orderByOptions[sortBy],
+      orderBy: [orderByOptions[sortBy] || orderByOptions.bookings, { id: "asc" }],
       include: {
         comments: true,
-        likes: true,
-        bookings: true,
+        likes: { select: { id: true } },
+        bookings: { select: { id: true } },
       },
     })
 

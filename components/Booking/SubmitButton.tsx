@@ -61,7 +61,11 @@ export default function SubmitButton() {
 
   const handleApprove = async (data, actions) => {
     if (actions.order) {
-      return actions.order.capture().then(async function () {
+      return actions.order.capture().then(async function (details) {
+        if (details.status !== "COMPLETED") {
+          toast.error("결제 승인이 완료되지 않았습니다.")
+          return
+        }
         try {
           await axios.patch(`/api/bookings/${bookingId}`, {
             status: "SUCCESS",
@@ -89,11 +93,18 @@ export default function SubmitButton() {
           확인 및 결제
         </button>
       ) : (
-        <PayPalScriptProvider
-          options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "" }}
-        >
+        <PayPalScriptProvider options={{ clientId: "sb" }}>
           <div className="mt-4">
+            <p>PayPal Sandbox 테스트 결제 · USD 1.00 (실제 청구 없음)</p>
             <PayPalButtons
+              createOrder={(_, actions) =>
+                actions.order.create({
+                  intent: "CAPTURE",
+                  purchase_units: [
+                    { amount: { currency_code: "USD", value: "1.00" } },
+                  ],
+                })
+              }
               style={{ layout: "vertical", color: "gold", height: 55 }}
               onApprove={handleApprove}
               onError={() => {

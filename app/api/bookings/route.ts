@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   }
 
   const { searchParams } = new URL(req.url)
-  const userId = searchParams.get("userId")
+  const userId = session.user.id
   const page = searchParams.get("page") || "1"
   const limit = parseInt(searchParams.get("limit") || "10", 10)
 

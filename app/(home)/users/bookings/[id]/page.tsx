@@ -69,7 +69,10 @@ export default function BookingPage({ params }: { params: { id: string } }) {
 
   const handleApprove = async (data: any, actions: any) => {
     return actions.order.capture().then(async (details: any) => {
-      console.log("Transaction completed by ", details.payer.name.given_name)
+      if (details.status !== "COMPLETED") {
+        toast.error("결제 승인 미완료")
+        return
+      }
       // 결제 완료 후 상태 업데이트
       try {
         const response = await fetch(`/api/bookings/${params.id}`, {
@@ -179,10 +182,10 @@ export default function BookingPage({ params }: { params: { id: string } }) {
         <section className="flex justify-between items-center gap-4 mt-8">
           {booking?.status === "PENDING" && (
             <>
-              <p className="text-red-600">결제가 필요합니다.</p>
+              <p className="text-red-600">PayPal Sandbox 테스트 결제 · USD 1.00 (실제 청구 없음)</p>
               <PayPalScriptProvider
                 options={{
-                  clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "",
+                  clientId: "sb",
                   currency: "USD",
                 }}
               >
@@ -194,7 +197,7 @@ export default function BookingPage({ params }: { params: { id: string } }) {
                         {
                           amount: {
                             currency_code: "USD",
-                            value: booking?.totalAmount?.toString() || "0",
+                            value: "1.00",
                           },
                         },
                       ],

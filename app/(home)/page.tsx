@@ -58,7 +58,7 @@ export default function Home() {
     isLoading,
   } = useInfiniteQuery(["rooms", filterParams, sortBy], fetchRooms, {
     getNextPageParam: (lastPage, pages) =>
-      lastPage?.data?.length > 0 ? lastPage.page + 1 : undefined,
+      lastPage?.page < lastPage?.totalPage ? lastPage.page + 1 : undefined,
   })
 
   const {

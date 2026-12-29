@@ -49,7 +49,7 @@ export default function RefundButton({ booking, canRefund }: RefundProps) {
   return (
     <div className="flex flex-col items-center mb-4">
       <PayPalScriptProvider
-        options={{ clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "" }}
+        options={{ clientId: "sb" }}
       >
         {booking?.status !== "SUCCESS" ? (
           <PayPalButtons

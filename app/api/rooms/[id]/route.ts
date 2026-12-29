@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
 import db from "@/db"
 
+export const dynamic = "force-dynamic"
+
 export async function GET(
   req: NextRequest,
   { params }: { params: { id: string } },
@@ -13,6 +15,7 @@ export async function GET(
       select: {
         id: true,
         title: true,
+        address: true,
         images: true,
         views: true,
         category: true,
@@ -46,14 +49,6 @@ export async function GET(
     if (!room) {
       return NextResponse.json({ message: "Room not found" }, { status: 404 })
     }
-
-    // 조회수 증가
-    await db.room.update({
-      where: { id: Number(roomId) },
-      data: {
-        views: room.views + 1,
-      },
-    })
 
     return NextResponse.json(room)
   } catch (error) {

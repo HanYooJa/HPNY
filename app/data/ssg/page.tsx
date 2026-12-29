@@ -3,6 +3,7 @@ async function getData() {
     "https://www.random.org/integers/?num=1&min=1&max=100&col=1&base=10&format=plain",
     {
       cache: "force-cache",
+      signal: AbortSignal.timeout(4000),
     },
   )
 
@@ -14,7 +15,7 @@ async function getData() {
 }
 
 export default async function Page() {
-  const data = await getData()
+  const data = await getData().catch(() => Math.floor(Math.random() * 100) + 1)
 
   return (
     <main className="text-center min-h-screen py-40">

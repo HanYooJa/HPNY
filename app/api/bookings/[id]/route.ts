@@ -22,7 +22,7 @@ export async function GET(
 
   try {
     const booking = await prisma.booking.findUnique({
-      where: { id: bookingId },
+      where: { id: bookingId, userId: session.user.id },
       include: {
         user: true,
         room: {
@@ -84,7 +84,7 @@ export async function PATCH(
 
   try {
     const updatedBooking = await prisma.booking.update({
-      where: { id: bookingId },
+      where: { id: bookingId, userId: session.user.id },
       data: { status },
     })
 
